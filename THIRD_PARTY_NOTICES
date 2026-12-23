@@ -1,0 +1,8 @@
+2h Custom Healthbars - third-party notices
+
+src/main/resources/com/customhealthbars/xp_bonus.txt
+
+  Each monster's bonus experience, by NPC id, reduced from the Old School RuneScape Wiki's monster data
+  (https://oldschool.runescape.wiki/, the infobox_monster records, read 2026-12-08). The wiki's content is licensed
+  under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 licence
+  (https://creativecommons.org/licenses/by-nc-sa/3.0/), and this file is shared under the same licence.

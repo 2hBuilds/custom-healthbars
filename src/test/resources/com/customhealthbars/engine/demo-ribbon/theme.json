@@ -1,0 +1,128 @@
+{
+ "format": 1,
+ "id": "demo-ribbon",
+ "name": "Demo ribbon",
+ "family": "sky",
+ "canvas": {
+  "w": 124,
+  "h": 46,
+  "boxLeft": 2,
+  "boxTop": 2,
+  "boxWidth": 120,
+  "fieldLeft": 4,
+  "fieldWidth": 116,
+  "rise": 2,
+  "fieldTop": 2,
+  "fieldRows": 42
+ },
+ "text": {
+  "nameX": 9,
+  "numberEnd": 9,
+  "textY": 22,
+  "markerRow": 0,
+  "lineTop": 2,
+  "lineRows": 42
+ },
+ "layers": [
+  {
+   "id": "lost",
+   "src": {
+    "still": "lost.png"
+   },
+   "where": "lost"
+  },
+  {
+   "id": "live",
+   "src": {
+    "still": "live.png"
+   },
+   "where": "live"
+  },
+  {
+   "id": "chip",
+   "src": {
+    "flat": "A8A8A8"
+   },
+   "where": "damage",
+   "colour": "damage",
+   "rows": [
+    2,
+    44
+   ]
+  },
+  {
+   "id": "aurora",
+   "width": {"mode": "repeat"},
+   "src": {
+    "ribbon": {
+     "bands": [
+      [
+       0,
+       1167,
+       292,
+       600,
+       1800,
+       94733,
+       201781,
+       31000,
+       52700,
+       4172,
+       8344,
+       900,
+       1550,
+       1630,
+       1010,
+       730,
+       1630
+      ]
+     ],
+     "rays": "rays.png",
+     "yc8": 5632,
+     "xOff": 11,
+     "gap": 388
+    }
+   },
+   "where": "live",
+   "rows": [
+    2,
+    44
+   ],
+   "blend": "add",
+   "emit": 4096
+  }
+ ],
+ "glow": [
+  {
+   "source": "image",
+   "from": 0,
+   "span": 1,
+   "shape": "column",
+   "radii": [
+    2,
+    2
+   ],
+   "apply": "add",
+   "strength": 2048,
+   "onFrame": true
+  },
+  {
+   "source": "emit",
+   "from": 408,
+   "span": 3672,
+   "shape": "blur",
+   "radii": [
+    1
+   ],
+   "apply": "add",
+   "strength": 1434,
+   "leftFade": [
+    0,
+    512
+   ]
+  }
+ ],
+ "damage": {
+  "chipLift": 1400,
+  "killLift": 0
+ }
+}

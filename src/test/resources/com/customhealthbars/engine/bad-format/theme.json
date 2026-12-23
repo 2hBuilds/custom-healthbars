@@ -1,0 +1,74 @@
+{
+ "format": 2,
+ "id": "bad-format",
+ "name": "Demo still",
+ "family": "other",
+ "canvas": {
+  "w": 124,
+  "h": 46,
+  "boxLeft": 2,
+  "boxTop": 2,
+  "boxWidth": 120,
+  "fieldLeft": 4,
+  "fieldWidth": 116,
+  "rise": 2,
+  "fieldTop": 2,
+  "fieldRows": 42
+ },
+ "text": {
+  "nameX": 9,
+  "numberEnd": 9,
+  "textY": 22,
+  "markerRow": 0,
+  "lineTop": 2,
+  "lineRows": 42
+ },
+ "layers": [
+  {
+   "id": "back",
+   "src": {
+    "still": "back.png"
+   },
+   "where": "all"
+  },
+  {
+   "id": "lost",
+   "src": {
+    "still": "lost.png"
+   },
+   "where": "lost",
+   "width": {
+    "mode": "stretch",
+    "sample": "nearest"
+   }
+  },
+  {
+   "id": "live",
+   "src": {
+    "still": "live.png"
+   },
+   "where": "live",
+   "mask": "stripes.png",
+   "cutGain": 2867
+  },
+  {
+   "id": "rim",
+   "src": {
+    "flat": "FFF6E0"
+   },
+   "where": "edge",
+   "edge": {
+    "offset": 0,
+    "gains": [
+     4096,
+     1843
+    ]
+   },
+   "rows": [
+    2,
+    44
+   ],
+   "blend": "lift"
+  }
+ ]
+}

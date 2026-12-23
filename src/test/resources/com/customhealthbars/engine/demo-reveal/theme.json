@@ -1,0 +1,103 @@
+{
+ "format": 1,
+ "id": "demo-reveal",
+ "name": "Demo reveal",
+ "family": "glass",
+ "canvas": {
+  "w": 124,
+  "h": 46,
+  "boxLeft": 2,
+  "boxTop": 2,
+  "boxWidth": 120,
+  "fieldLeft": 4,
+  "fieldWidth": 116,
+  "rise": 2,
+  "fieldTop": 2,
+  "fieldRows": 42
+ },
+ "text": {
+  "nameX": 9,
+  "numberEnd": 9,
+  "textY": 22,
+  "markerRow": 0,
+  "lineTop": 2,
+  "lineRows": 42
+ },
+ "layers": [
+  {
+   "id": "lost",
+   "src": {
+    "still": "lost.png"
+   },
+   "where": "lost"
+  },
+  {
+   "id": "live",
+   "src": {
+    "still": "live.png"
+   },
+   "where": "live"
+  },
+  {
+   "id": "cracks",
+   "src": {
+    "flat": "FFFFFF"
+   },
+   "where": "damage",
+   "rows": [
+    2,
+    44
+   ],
+   "colour": "damage",
+   "blend": "add",
+   "mask": "cracks.png",
+   "gain": {
+    "reveal": {
+     "map": "order.png",
+     "curve": "spread",
+     "soft": 5
+    }
+   }
+  },
+  {
+   "id": "afterglow",
+   "src": {
+    "flat": "FF8030"
+   },
+   "where": "lost",
+   "rows": [
+    30,
+    44
+   ],
+   "blend": "add",
+   "gain": {
+    "age": "cool"
+   },
+   "still": "hide"
+  }
+ ],
+ "curves": {
+  "spread": {
+   "stepMs": 40,
+   "v": [
+    0,
+    1600,
+    3500,
+    4600,
+    4915
+   ]
+  },
+  "cool": {
+   "stepMs": 40,
+   "v": [
+    2000,
+    1500,
+    1000,
+    600,
+    300,
+    100,
+    0
+   ]
+  }
+ }
+}

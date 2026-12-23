@@ -1,0 +1,21 @@
+{
+ "format": 1,
+ "id": "bad-json",
+ "name": "Demo still",
+ "family": "other",
+ "canvas": {
+  "w": 124,
+  "h": 46,
+  "boxLeft": 2,
+  "boxTop": 2,
+  "boxWidth": 120,
+  "fieldLeft": 4,
+  "fieldWidth": 116,
+  "rise": 2,
+  "fieldTop": 2,
+  "fieldRows": 42
+ },
+ "text": {
+  "nameX": 9,
+  "numberEnd": 9,
+  

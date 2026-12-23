@@ -1,0 +1,82 @@
+{
+ "format": 1,
+ "id": "demo-particles",
+ "name": "Demo particles",
+ "family": "sky",
+ "canvas": {
+  "w": 124,
+  "h": 46,
+  "boxLeft": 2,
+  "boxTop": 2,
+  "boxWidth": 120,
+  "fieldLeft": 4,
+  "fieldWidth": 116,
+  "rise": 2,
+  "fieldTop": 2,
+  "fieldRows": 42
+ },
+ "text": {
+  "nameX": 9,
+  "numberEnd": 9,
+  "textY": 22,
+  "markerRow": 0,
+  "lineTop": 2,
+  "lineRows": 42
+ },
+ "layers": [
+  {
+   "id": "lost",
+   "src": {
+    "still": "lost.png"
+   },
+   "where": "lost"
+  },
+  {
+   "id": "live",
+   "src": {
+    "still": "live.png"
+   },
+   "where": "live"
+  }
+ ],
+ "particles": [
+  {
+   "id": "shoot",
+   "kind": "period",
+   "firstMs": 400,
+   "everyMs": 3000,
+   "lifeMs": 400,
+   "from": [
+    1000,
+    9000
+   ],
+   "y8": 3000,
+   "slope": 33,
+   "speed8": 600,
+   "tail": 8,
+   "tailGap8": 128,
+   "sigma8": 138,
+   "peak": 4096,
+   "colour": "F2F7FF",
+   "rows": [
+    4,
+    40
+   ],
+   "where": "live"
+  }
+ ],
+ "glow": [
+  {
+   "source": "image",
+   "from": 2000,
+   "span": 2000,
+   "radii": [
+    1,
+    1
+   ],
+   "apply": "add",
+   "strength": 2048,
+   "clipEdge": 2
+  }
+ ]
+}
