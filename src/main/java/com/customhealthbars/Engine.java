@@ -14,10 +14,7 @@ import net.runelite.client.util.ImageUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- * The one engine's switch and theme cache (spec-java-v1 C.1, C.4): read once at startUp from the dev setting, the
- * injected Gson, every theme loaded once a session (a refused one too, with its one reason, logged once at WARN).
- */
+/** The engine's theme cache (spec-java-v1 C.1, C.4): each loaded once a session, a refused one too (one WARN line). */
 final class Engine
 {
 	private static final Logger log = LoggerFactory.getLogger(Engine.class);

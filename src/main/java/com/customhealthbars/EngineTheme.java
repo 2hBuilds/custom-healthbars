@@ -408,7 +408,7 @@ final class EngineTheme implements Cloneable
 			for (String k : s.keySet())
 			{
 				final int i = Arrays.asList(KINDS).indexOf(k);
-				if (i < 0 && !"frame count fps ramp index anchor".contains(k) || i >= 0 && L.kind >= 0)
+				if (i < 0 && !"frame count fps ramp index parts anchor".contains(k) || i >= 0 && L.kind >= 0)
 				{
 					throw j.no(p, "must be one of " + String.join(", ", KINDS) + "; is \"" + k + "\"");
 				}
@@ -419,7 +419,7 @@ final class EngineTheme implements Cloneable
 				throw j.no(p, "must be one of " + String.join(", ", KINDS) + "; is \"\"");
 			}
 			final String kp = EngineJson.at(p, KINDS[L.kind]);
-			final String aux = L.kind == SHEET ? "frame count fps ramp index" : L.kind == SPRITE ? "anchor" : "";
+			final String aux = L.kind == SHEET ? "frame count fps ramp index parts" : L.kind == SPRITE ? "anchor" : "";
 			j.read(s, p, "", (KINDS[L.kind] + " " + aux).trim().split(" "));
 			if (L.kind == STILL)
 			{
@@ -428,7 +428,7 @@ final class EngineTheme implements Cloneable
 			else if (L.kind == SHEET)
 			{
 				final int[] fr = j.req(s, "frame", p, 2, 2);
-				final int[] v = j.read(s, p, "count fps index:clock", "sheet", "frame", "ramp");
+				final int[] v = j.read(s, p, "count fps index:clock parts=1", "sheet", "frame", "ramp");
 				L.fw = j.range(fr[0], p + ".frame[0]", t.w, t.w);
 				L.fh = j.range(fr[1], p + ".frame[1]", 1, 4096);
 				L.count = j.range(v[0], p + ".count", 1, 256);
@@ -442,7 +442,15 @@ final class EngineTheme implements Cloneable
 				{
 					throw j.no(p + ".ramp", "missing");
 				}
-				L.pic = pic(s, "sheet", p, L.fw, L.fh * L.count, "grey8 grey4");
+				final int m = j.range(v[3], p + ".parts", 1, 16);
+				j.range(L.count % m, p + ".parts", 0, 0);
+				L.pic = new Pic(L.fw, L.fh * L.count, 1, new short[L.fw * L.fh * L.count]);
+				for (int i = 0; i < m; i++)
+				{
+					final short[] q = pic(j.s(s, "sheet", p, null).replace(".", m < 2 ? "." : "-" + (i + 1) + "."), p + ".sheet",
+						L.fw, L.pic.h / m, "grey8 grey4").v;
+					System.arraycopy(q, 0, L.pic.v, i * q.length, q.length);
+				}
 			}
 			else if (L.kind == FLAT)
 			{
@@ -643,10 +651,7 @@ final class EngineTheme implements Cloneable
 			return m;
 		}
 
-		/**
-		 * A picture by name: its PNG kind from the header (bit depth, colour type) in kinds, its size (w, h; negative:
-		 * at most; 0: any), its raster samples as P4 or grey (grey4: 17 times the sample).
-		 */
+		/** A picture by name (B.2): its PNG header checked for kind and size (negative: at most; 0: any), its samples P4 or grey. */
 		Pic pic(String n, String path, int ww, int hh, String kinds) throws IOException
 		{
 			final byte[] hd = new byte[26];

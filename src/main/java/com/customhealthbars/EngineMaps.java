@@ -1,9 +1,6 @@
 package com.customhealthbars;
 
-/**
- * Column maps (spec-java-v1 B.5): per canvas column up to T taps (native column, weight, time offset) and a divisor;
- * a value is rdiv(sum w v, div). Made at a width change, applied to pictures once per width.
- */
+/** Column maps (B.5): per canvas column up to T taps (native column, weight, time offset) and a divisor: rdiv(sum w v, div). */
 final class EngineMaps
 {
 	final int wd, taps;

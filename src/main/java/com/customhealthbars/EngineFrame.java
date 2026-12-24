@@ -683,11 +683,8 @@ final class EngineFrame
 	}
 
 	/**
-	 * M2: the first column of the exact strip at this cut, and each tap's windows (into the glow). The cut changes the
-	 * layers from cut - fold + 1 on, or cut (cutGain); a tap's grid cell i reads columns 2i, 2i + 1, its
-	 * boxes reach the sum of their radii, its upsample lights columns 2i - 1 to 2i + 2 from it; clipEdge and edgeFade
-	 * reach left of the cut (B.8). Forwards: where the change reaches; backwards from there: the columns each tap must
-	 * write exactly (aLo) and the cells its grid needs (gLo).
+	 * M2: the exact strip's first column at this cut (the cut changes the layers from cut - fold + 1 on), and per tap the
+	 * columns it must write exactly (aLo) and the grid cells that needs (gLo): forwards, then backwards (B.8).
 	 */
 	private int strip()
 	{

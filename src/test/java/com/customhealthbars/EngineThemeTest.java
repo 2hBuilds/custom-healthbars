@@ -2,7 +2,11 @@ package com.customhealthbars;
 
 import com.google.gson.Gson;
 import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
@@ -149,5 +153,72 @@ public class EngineThemeTest
 			}
 			assertEquals(16 * s[3], p.v[i + 3]);
 		}
+	}
+
+	/** The shipped files, theme.json with one text swapped; the largest picture read, as the Hub counts it (width x height x 4). */
+	private static final class Swapped implements Engine.Opener
+	{
+		private final String was, is;
+		int most, pictures;
+
+		Swapped(String was, String is)
+		{
+			this.was = was;
+			this.is = is;
+		}
+
+		@Override
+		public InputStream open(String path) throws IOException
+		{
+			final InputStream in = Engine.RESOURCES.open(path);
+			if (!path.endsWith("theme.json"))
+			{
+				return in;
+			}
+			final ByteArrayOutputStream b = new ByteArrayOutputStream();
+			for (int c = in.read(); c >= 0; c = in.read())
+			{
+				b.write(c);
+			}
+			in.close();
+			final String s = new String(b.toByteArray(), StandardCharsets.UTF_8);
+			assertTrue(s.contains(was));
+			return new ByteArrayInputStream(s.replace(was, is).getBytes(StandardCharsets.UTF_8));
+		}
+
+		@Override
+		public BufferedImage image(String path) throws IOException
+		{
+			final BufferedImage im = Engine.RESOURCES.image(path);
+			most = Math.max(most, im.getWidth() * im.getHeight() * 4);
+			pictures++;
+			return im;
+		}
+	}
+
+	/** The Hub's bot flags a picture by its size in memory, and that blocks a review (2026-12-23): 1 MiB at most. */
+	@Test
+	public void noShippedThemePictureIsTooLargeForTheHub()
+	{
+		for (String id : new String[]{"inferno", "starry", "glass"})
+		{
+			final Swapped o = new Swapped("{", "{");
+			assertNull(EngineTheme.load(id, o, GSON).why);
+			assertTrue(id, o.pictures > 3);
+			assertTrue(id + " " + o.most, o.most <= 1 << 20);
+		}
+	}
+
+	@Test
+	public void aSheetInPartsIsRefusedWhenTheCountsDoNotFit()
+	{
+		assertEquals("theme inferno: layers[6].src.parts: must be 0..0, is 4",
+			EngineTheme.load("inferno", new Swapped("\"parts\":5", "\"parts\":7"), GSON).why);
+		assertEquals("theme inferno: layers[6].src.parts: must be 1..16, is 0",
+			EngineTheme.load("inferno", new Swapped("\"parts\":5", "\"parts\":0"), GSON).why);
+		assertEquals("theme inferno: layers[6].src.sheet: picture \"fire-1.png\" is 354x720 grey4, must be 354x900 grey8/grey4",
+			EngineTheme.load("inferno", new Swapped("\"parts\":5", "\"parts\":4"), GSON).why);
+		assertEquals("theme inferno: layers[6].src.sheet: no picture \"fire.png\"",
+			EngineTheme.load("inferno", new Swapped("\"parts\":5", "\"parts\":1"), GSON).why);
 	}
 }

@@ -21,7 +21,7 @@
 {"id":"log","src":{"still":"full.png"},"where":"live","after":{"ms":0}},
 {"id":"crackcut","src":{"still":"crackcut.png"},"where":"damage","blend":"mul","regionGain":{"unsure":2048},"after":{"ms":0}},
 {"id":"cracks","src":{"flat":"FFFFFF"},"where":"damage","colour":"damage","mask":"crackline.png","blend":"add","alpha":"max","regionGain":{"unsure":2048},"after":{"ms":0}},
-{"id":"fire","src":{"sheet":"fire.png","frame":[354,60],"count":60,"fps":12,"index":"clock"},"where":"live","rows":[0,60],"width":{"mode":"repeat","period":316,"offsetMs":1720,"mirror":true,"fade":24},"colour":"damage","ramp":"ramp.png","fold":12,"cutGain":3178,"blend":"over","alpha":"max","alphaK":13,"emit":4096,"after":{"curve":"one","squash":{"base":46,"curve":"sinkh"},"gain":"sinkb"}},
+{"id":"fire","src":{"sheet":"fire.png","parts":5,"frame":[354,60],"count":60,"fps":12,"index":"clock"},"where":"live","rows":[0,60],"width":{"mode":"repeat","period":316,"offsetMs":1720,"mirror":true,"fade":24},"colour":"damage","ramp":"ramp.png","fold":12,"cutGain":3178,"blend":"over","alpha":"max","alphaK":13,"emit":4096,"after":{"curve":"one","squash":{"base":46,"curve":"sinkh"},"gain":"sinkb"}},
 {"id":"burn","src":{"flat":"FF9E38"},"where":"edge","edge":{"offset":0,"gains":[4096,2048]},"colour":"damage","dramp":"edge.png","mask":"logmap.png","blend":"lift"}],
 "glow":[
 {"source":"emit","shape":"blur","radii":[2,2,1],"apply":"light","strength":3277,"rowGain":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,341,1024,1707,2389,3072,3755,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096,4096],"under":"fire"},
